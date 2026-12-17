@@ -17,6 +17,18 @@ Portfolio: [georgia-sa-portfolio.vercel.app](https://georgia-sa-portfolio.vercel
 | [hr-compliance-automation](https://github.com/gharvey135/hr-compliance-automation) | Weekly HR/TABC compliance tracker: scanned documents in Dropbox become a one-row-per-employee snapshot in Google Sheets plus expiry alerts. Production for about 100 employees and 35 contractors across two venues; this is the de-identified version. [Live demo](https://gharvey135.github.io/hr-compliance-automation/), [case study](https://github.com/gharvey135/hr-compliance-automation/blob/main/docs/case-study.md). | Python, Google Apps Script, scheduled Claude task | 54 tests, sample roster is synthetic |
 | [solutions-playbooks](https://github.com/gharvey135/solutions-playbooks) | The documents I actually use across an engagement: discovery question bank with red-flag answers, scoping worksheet, ADRs, design doc, runbook, UAT plan, handoff checklist, escalation playbook, EBR outline, LLM workflow scoping, a case-study framework, and the standard I hold portfolio builds to. | Markdown | 13 docs, one consistent worked example end to end |
 
+## How I build
+
+For eight years I've been the technical person in the room with the customer: scoping what they actually need, designing the integration, building it, and staying through go-live. As AI Technical Lead at Productboard I took an enterprise customer's Spark AI engagement from discovery to production, built the two-way Salesforce and Productboard sync, and turned a multi-week legacy data migration into a same-day one. At Perigon I validated a geolocation filter before it shipped to 150+ enterprise API accounts, which cut related support tickets 24.7%.
+
+I write and own the code, design the architecture, and test the results against real data before anything ships. I use Claude Code the way I'd use any strong tool on a deadline: to move faster, with every change reviewed and tested by me.
+
+Most of that client work is private or under NDA, so I can't publish it. What I can share is the technology I built for the two Austin venues I co-own: the booking system, the table spend page, the HR compliance tracker, and the reservation and POS reconciliation behind them. Before trusting a vendor API there, I worked out what it actually does. TableList has no sandbox and no double-booking guard. Toast's money fields only add up one specific way, which I confirmed against a real night's sales. These systems run during service, and their commit history shows how they got there.
+
+The AI deployment builds show patterns I'd bring to a customer: evals, guardrails, gateways and SSO. For each one I wrote the problem first, then decided what to test, what counts as done, and what to admit doesn't work yet, which is why most have a Limits section. Several started from public FDE project lists, credited in each README.
+
+Ask me about any file. I can walk you through why it's built the way it is and what I'd change.
+
 ## AI deployment builds
 
 Each one opens with the problem, ships a results table that includes the cases that fail, and has a security note and a limitations section.
